@@ -1,57 +1,52 @@
-# N-Queens Optimization
+# AI Search and Optimization
 
-A comparative exploration of local search and
-stochastic optimization techniques for solving
-the N-Queens problem.
+Results below come from the supplied notebook outputs. They have not been independently reproduced.
 
-The objective is to place N queens on an N × N
-chessboard so that no two queens attack each other.
+The notebook contrasts two objectives. A path planner minimizes the cost of a sequence of moves. An N-Queens solver minimizes conflicts in a complete board configuration.
 
-## Algorithms
+## Grid search
 
-- Hill Climbing
-- Random-Restart Hill Climbing
-- Simulated Annealing
-- Local Beam Search
-- Genetic Algorithm
+The first section compares BFS, DFS and iterative deepening. The second introduces weighted costs and Manhattan distance.
 
-## Methodology
+| Map | Method | Path cost | Expanded nodes |
+|---|---|---:|---:|
+| Campus | UCS | 8 | 8 |
+| Campus | Greedy | 28 | 4 |
+| Campus | A* | 8 | 8 |
+| Maze | UCS | 12 | 26 |
+| Maze | Greedy | 14 | 15 |
+| Maze | A* | 12 | 23 |
 
-Candidate solutions are evaluated according to
-the number of attacking queen pairs.
+On Campus, Greedy expanded half as many nodes as A* but returned a path costing 28 instead of 8. On Maze, A* matched UCS in cost while expanding three fewer nodes.
 
-The project explores how different optimization
-strategies navigate the search space and escape
-local optima.
+## N-Queens
 
-## Experimental Configuration
+| Method | Solved out of 20 | Mean conflicts |
+|---|---:|---:|
+| Hill climbing | 0 | 1.45 |
+| Fast cooling | 6 | 0.75 |
+| Slow cooling | 17 | 0.15 |
+| Random restart ×10 | 12 | 0.40 |
+| Local beam search | 17 | 0.15 |
+| Genetic algorithm | 1 | 1.20 |
 
-| Parameter | Value |
-|---|---|
-| Random seed | 417 |
-| Hill-climbing maximum steps | 100 |
-| Random restarts | 10 |
-| Initial temperature | 5 |
-| Cooling rates | 0.95 and 0.995 |
-| Maximum SA proposals | 2000 |
-| Beam width | 4 |
-| Population size | 30 |
-| Maximum generations | 100 |
+Slow annealing and beam search tied at 85% success in these runs. Evaluation counts were unavailable for beam search and the genetic algorithm, so this table cannot establish which solver used the least computation.
 
-## Evaluation Metrics
+## Run locally
 
-- Success rate
-- Mean number of conflicts
-- Convergence behavior
+[Open the notebook](search_and_optimization.ipynb) · Python 3.11 suggested
 
-## Research Questions
+From the repository root, create a virtual environment and activate it. In Windows Command Prompt:
 
-- How does the cooling schedule affect convergence?
-- How effectively do random restarts avoid local optima?
-- How do population-based methods compare with
-  single-state search strategies?
+```bat
+python -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
+python -m jupyter lab search_and_optimization.ipynb
+```
 
-## Academic Context
+On macOS or Linux, use `python3 -m venv .venv` and `source .venv/bin/activate`, then run the last two commands. Select the environment's Python kernel. Restart the kernel and run the cells in order.
 
-Artificial Intelligence — CE417
-Sharif University of Technology
+## Academic context
+
+Artificial Intelligence (CE417), Sharif University of Technology. This notebook includes course-provided instructions and scaffolding. The dependency list reflects imports, not a tested environment lockfile.
